@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="2160" viewBox="0 0 7680 2160">
+  <!--
+    NixOS "simple-dark-gray" wallpaper in Nord colours, dithered, for a 7680x2160 screen.
+    Derived from wallpapers/simple-dark-gray.svg in https://github.com/louwers/branding
+    at b74b2f86ed3a1c23672ed418089c99a27798ac17.
+
+    colour(t) = #2e3440 + (#4c566a - #2e3440) * (1 - t)^1.91
+    with t = distance from the centre / 2360
+
+    The filter takes v = 1 - t from the gradient and computes u = v^1.91,
+    w = 0.15 + 0.8 u + 0.1 (noise - 0.5) and colour = edge + (centre - edge) (w - 0.15) / 0.8.
+    The noise comes before the final rounding to 8 bits, which dithers away the bands.
+
+    "NixOS Logomark" (nixos-logomark-white-flat-none) by Simon Frankau,
+    Tim Cuthbertson and Daniel Baker (maintained by the NixOS Marketing Team),
+    from https://github.com/NixOS/branding/tree/24f982b224936c2dcadaa6c8c52fba80d19b12d2,
+    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+    Changes: scaled and centred.
+  -->
+  <defs>
+    <radialGradient id="a" cx="3840" cy="1080" r="2360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <filter id="b" width="100%" height="100%" x="0" y="0" color-interpolation-filters="sRGB">
+      <feComponentTransfer result="u">
+        <feFuncR exponent="1.91" type="gamma"/>
+        <feFuncG exponent="1.91" type="gamma"/>
+        <feFuncB exponent="1.91" type="gamma"/>
+      </feComponentTransfer>
+      <feTurbulence baseFrequency=".7071" seed="1" type="fractalNoise"/>
+      <feColorMatrix result="noise" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1"/>
+      <feComposite in="u" in2="noise" k2=".8" k3=".1" k4=".1" operator="arithmetic"/>
+      <feComponentTransfer>
+        <feFuncR intercept=".158333" slope=".147059" type="linear"/>
+        <feFuncG intercept=".178922" slope=".166667" type="linear"/>
+        <feFuncB intercept=".220098" slope=".205882" type="linear"/>
+      </feComponentTransfer>
+    </filter>
+    <path id="c" d="m3725.2 1125.9 23.5-40.8 103 178.5h-47l-23.6-40.8-23.5 40.8H3734l-11.8-20.4 35.4-61.2zm17.6-122.4h47.1L3687 1182l-23.6-40.8 23.6-40.8h-47.1L3628 1080l11.8-20.4h70.6zm114.9-45.9 23.5 40.8h-206l23.5-40.8h47l-23.5-40.8 11.8-20.4h23.6l35.3 61.2zm97.1 76.5-23.5 40.8-103-178.5h47l23.6 40.8 23.5-40.8h23.6l11.8 20.4-35.4 61.2zm-17.6 122.4H3890L3993 978l23.6 40.8-23.6 40.8h47.1l11.8 20.4-11.8 20.4h-70.6zm-114.9 45.9-23.5-40.8h206l-23.5 40.8h-47l23.5 40.8-11.8 20.4h-23.6l-35.3-61.2z"/>
+  </defs>
+  <path fill="url(#a)" d="M0 0h7680v2160H0z" filter="url(#b)"/>
+  <use fill="#fff" href="#c"/>
+</svg>

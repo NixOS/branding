@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <!-- v = 1 - t, t = distance from the centre / 590 -->
+    <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="960" cy="540" r="590">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <filter id="background" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <!-- u = v^1.91, full 0..1 range so it keeps several steps per output level -->
+      <feComponentTransfer result="u">
+        <feFuncR type="gamma" exponent="1.91"/>
+        <feFuncG type="gamma" exponent="1.91"/>
+        <feFuncB type="gamma" exponent="1.91"/>
+      </feComponentTransfer>
+      <!-- Grey noise from the turbulence alpha channel, opaque: mean 0.5, sd 0.104 -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.7071" numOctaves="1" seed="1"/>
+      <feColorMatrix values="0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 0 0 0 1" result="noise"/>
+      <!-- w = 0.15 + 0.8 u + 0.1 (noise - 0.5); the k's sum to 1 so alpha stays 1 -->
+      <feComposite in="u" in2="noise" operator="arithmetic" k2="0.8" k3="0.1" k4="0.1"/>
+      <!-- colour = end + (start - end) (w - 0.15) / 0.8, rounded once, with the noise in -->
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="0.188039" intercept="0.156108"/>
+        <feFuncG type="linear" slope="0.162843" intercept="0.163809"/>
+        <feFuncB type="linear" slope="0.168922" intercept="0.158975"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#falloff)" filter="url(#background)"/>
+</svg>

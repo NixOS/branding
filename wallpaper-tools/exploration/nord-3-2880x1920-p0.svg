@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="1920" viewBox="0 0 2880 1920">
+<!--NixOS "simple-dark-gray" wallpaper, recoloured and dithered, framed for 2880x1920.
+    Derived from wallpapers/simple-dark-gray.svg in https://github.com/louwers/branding
+    at b74b2f86ed3a1c23672ed418089c99a27798ac17.
+
+    colour(t) = #2e3440 + (#4c566a - #2e3440) * (1 - t)^1.91
+    with t = distance from the centre / 1048.89
+
+    "NixOS Logomark" (nixos-logomark-white-flat-none) by Simon Frankau,
+    Tim Cuthbertson and Daniel Baker (maintained by the NixOS Marketing Team),
+    from https://github.com/NixOS/branding/tree/24f982b224936c2dcadaa6c8c52fba80d19b12d2,
+    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+    Changes: scaled and centred.-->
+  <defs>
+    <radialGradient id="a" cx="1440" cy="960" r="1048.89" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <filter id="b" width="100%" height="100%" x="0" y="0" color-interpolation-filters="sRGB">
+      <feComponentTransfer result="u">
+        <feFuncR exponent="1.91" type="gamma"/>
+        <feFuncG exponent="1.91" type="gamma"/>
+        <feFuncB exponent="1.91" type="gamma"/>
+      </feComponentTransfer>
+      <feTurbulence baseFrequency=".7071" seed="1" type="fractalNoise"/>
+      <feColorMatrix result="noise" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1"/>
+      <feComposite in="u" in2="noise" k2=".8" k3=".1" k4=".1" operator="arithmetic"/>
+      <feComponentTransfer>
+        <feFuncR intercept=".158333" slope=".147059" type="linear"/>
+        <feFuncG intercept=".178922" slope=".166667" type="linear"/>
+        <feFuncB intercept=".220098" slope=".205882" type="linear"/>
+      </feComponentTransfer>
+    </filter>
+    <path id="c" d="m1389 980 10-18 46 80h-21l-10-19-11 19h-10l-5-9 15-28zm8-54h21l-46 79-11-18 11-18h-21l-5-9 5-9h31zm51-20 10 18h-91l10-18h21l-10-19 5-9h10l16 28zm43 34-10 18-46-80h21l10 19 11-19h10l5 9-15 28zm-8 54h-21l46-79 11 18-11 18h21l5 9-5 9h-31zm-51 20-10-18h91l-10 18h-21l10 19-5 9h-10l-16-28z"/>
+  </defs>
+  <path fill="url(#a)" d="M0 0h2880v1920H0z" filter="url(#b)"/>
+  <use fill="#fff" href="#c"/>
+</svg>
